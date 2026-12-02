@@ -15,6 +15,31 @@ AIにコード生成を任せるだけではなく、**要件整理、設計、�
 
 ## 主なプロジェクト
 
+| プロジェクト | ひとことで | 数字で見る |
+|---|---|---|
+| [業務文書RAG](https://github.com/iku19101910-ship-it/business-doc-rag-demo) | 出典を示し、根拠がなければ答えない文書検索 | 自動テスト38件、評価22問 |
+| [vault-lint](https://github.com/iku19101910-ship-it/vault-lint) | AI要約の1文ごとに根拠を照合するツール | LLM判定 F1 0.956（test 200件） |
+| [古典文学RAG](https://github.com/iku19101910-ship-it/classical-lit-rag-qa) | 講義課題のRAG。業務文書RAGの出発点 | 246問で正答率68.70%、課題発表1位 |
+| [AI作業場](https://github.com/iku19101910-ship-it/ai-workroom) | 複数のAIに役割を持たせて連携させるデスクトップアプリ | Claude・GPT・Gemini の3社SDK |
+
+### [業務文書RAG（根拠付き文書検索アシスタント）](https://github.com/iku19101910-ship-it/business-doc-rag-demo)
+
+登録したPDF・TXTの内容だけを根拠に回答し、各主張にファイル名・ページ・抜粋を添えるWebアプリです。文書に答えがない質問には、推測で答えず回答を拒否します。古典文学RAGで見つけた「根拠の場所が分からない」「答えられないときの扱いがない」という限界を、仕様に変えて作りました。
+
+- Python / Streamlit / LangChain / Chroma / Gemini
+- 引用表示と回答拒否（Abstention）
+- APIを使わない自動テスト38件
+- 22問の評価セット（文書に明記・複数箇所の統合・根拠なし）で、Hit Rate・正確性・引用正確性・回答拒否・応答時間を計測
+
+### [vault-lint](https://github.com/iku19101910-ship-it/vault-lint)
+
+ObsidianのノートにAIが書いた要約を点検し、出典に裏付けられていない文や切れたリンクを見つけるツールです。照合方式（埋め込み類似度・LLM判定・両方）の精度を、正解データで比べました。
+
+- Python / Gemini / pytest（カバレッジ80%以上を強制）
+- 出典付きの文1,000件から評価データを作り、元の文と書き換えた文を同じ側に入れてtune/testに分割（情報漏洩を防ぐ）
+- 数値だけを書き換えた文は、埋め込み類似度では再現率0.11しか見つからず、LLM判定では0.89まで見つかった
+- 全体ではLLM判定が F1 0.956、埋め込みが 0.840（test 200件）
+
 ### [AI作業場](https://github.com/iku19101910-ship-it/ai-workroom)
 
 Claude・GPT・Geminiへ役割を与え、1つのデスクトップアプリで連携させるマルチAI作業環境です。
@@ -44,6 +69,10 @@ Claude・GPT・Geminiへ役割を与え、1つのデスクトップアプリで�
 - 強化学習ループを約1.8倍高速化
 - ヘッドレステスト、描画ハッシュ、実測値による検証
 
+### その他
+
+- [AI Office](https://github.com/iku19101910-ship-it/ai-office)：Claude Code・Codexなどの作業状況を、オフィスで働くキャラの姿で見せるデスクトップアプリ（Electron / TypeScript）
+
 ## 開発スタイル
 
 1. 解決する問題と完了条件を決める
@@ -57,5 +86,5 @@ AIを利用した部分と自分が判断・検証した部分を区別し、再
 
 ## 技術
 
-`Python` `TypeScript` `React` `Electron` `LLM API` `LangChain` `Chroma` `Pandas` `Pygame` `Gymnasium`
+`Python` `TypeScript` `React` `Electron` `Streamlit` `LLM API` `LangChain` `Chroma` `RAG` `pytest` `Pandas` `Pygame` `Gymnasium`
 
