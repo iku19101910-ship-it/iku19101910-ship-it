@@ -17,7 +17,7 @@ AIにコード生成を任せるだけではなく、**要件整理、設計、�
 
 | プロジェクト | ひとことで | 数字で見る |
 |---|---|---|
-| [業務文書RAG](https://github.com/iku19101910-ship-it/business-doc-rag-demo) | 出典を示し、根拠がなければ答えない文書検索 | 自動テスト38件、評価22問 |
+| [業務文書RAG](https://github.com/iku19101910-ship-it/business-doc-rag-demo) | 出典を示し、根拠がなければ答えない文書検索 | ハイブリッド検索で1位正解率 80.5%→97.6%（53問の評価）、自動テスト93件 |
 | [vault-lint](https://github.com/iku19101910-ship-it/vault-lint) | AI要約の1文ごとに根拠を照合するツール | LLM判定 F1 0.956（test 200件） |
 | [古典文学RAG](https://github.com/iku19101910-ship-it/classical-lit-rag-qa) | 講義課題のRAG。業務文書RAGの出発点 | 246問で正答率68.70%、課題発表1位 |
 | [AI作業場](https://github.com/iku19101910-ship-it/ai-workroom) | 複数のAIに役割を持たせて連携させるデスクトップアプリ | Claude・GPT・Gemini の3社SDK |
@@ -26,10 +26,11 @@ AIにコード生成を任せるだけではなく、**要件整理、設計、�
 
 登録したPDF・TXTの内容だけを根拠に回答し、各主張にファイル名・ページ・抜粋を添えるWebアプリです。文書に答えがない質問には、推測で答えず回答を拒否します。古典文学RAGで見つけた「根拠の場所が分からない」「答えられないときの扱いがない」という限界を、仕様に変えて作りました。
 
-- Python / Streamlit / LangChain / Chroma / Gemini
+- Python / Streamlit / LangChain / Chroma / Gemini / Claude
 - 引用表示と回答拒否（Abstention）
-- APIを使わない自動テスト38件
-- 22問の評価セット（文書に明記・複数箇所の統合・根拠なし）で、Hit Rate・正確性・引用正確性・回答拒否・応答時間を計測
+- BM25とベクトル検索を組み合わせたハイブリッド検索、リランキング（設定で切り替え）
+- 53問の評価セット（文書に明記・複数箇所の統合・根拠なし）で、検索だけの評価と回答までの評価を分けて計測。正しい資料が1位に来る割合は 80.5% → 97.6%
+- 回答モデルは Gemini と Claude を切り替え可能。APIを使わない自動テスト93件を GitHub Actions で実行
 
 ### [vault-lint](https://github.com/iku19101910-ship-it/vault-lint)
 
