@@ -19,7 +19,7 @@ AIにコード生成を任せるだけではなく、**要件整理、設計、�
 |---|---|---|
 | [業務文書RAG](https://github.com/iku19101910-ship-it/business-doc-rag-demo) | 出典を示し、根拠がなければ答えない文書検索 | ハイブリッド検索で1位正解率 80.5%→97.6%（53問の評価）、自動テスト93件 |
 | [vault-lint](https://github.com/iku19101910-ship-it/vault-lint) | AI要約の1文ごとに根拠を照合するツール | LLM判定 F1 0.956（test 200件） |
-| [古典文学RAG](https://github.com/iku19101910-ship-it/classical-lit-rag-qa) | 講義課題のRAG。業務文書RAGの出発点 | 246問で正答率68.70%、課題発表1位 |
+| [古典文学RAG](https://github.com/iku19101910-ship-it/classical-lit-rag-qa) | 講義課題のRAG。業務文書RAGの出発点 | 246問で正答率68.70% |
 | [AI作業場](https://github.com/iku19101910-ship-it/ai-workroom) | 複数のAIに役割を持たせて連携させるデスクトップアプリ | Claude・GPT・Gemini の3社SDK |
 
 ### [業務文書RAG（根拠付き文書検索アシスタント）](https://github.com/iku19101910-ship-it/business-doc-rag-demo)
@@ -53,7 +53,7 @@ Claude・GPT・Geminiへ役割を与え、1つのデスクトップアプリで�
 
 ### [古典文学RAG質問応答システム](https://github.com/iku19101910-ship-it/classical-lit-rag-qa)
 
-古典文学の本文を根拠に四択問題へ回答するRAGシステムです。大学のLLM講義課題として開発し、246問で正答率68.70%、課題発表1位を記録しました。
+古典文学の本文を根拠に四択問題へ回答するRAGシステムです。大学のLLM講義課題として開発し、246問での正答率は68.70%でした。
 
 - Python / LangChain / Chroma / Gemini
 - 原文のルビ・不要記号を除く前処理
